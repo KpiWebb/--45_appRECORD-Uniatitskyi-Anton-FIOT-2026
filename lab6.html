@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Звіт з лабораторної роботи №6</title>
+    <link rel="stylesheet" href="css/report.css">
+    <style>
+        .demo { border: 1px solid #ccc; border-radius: 6px; margin: 12px 0; overflow: hidden; }
+        .demo-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 8px 12px; background: #f3f3f3; font-size: 14px; }
+        .demo-bar a { margin-left: auto; }
+        .demo-frame { width: 100%; border: 0; display: block; background: #fff; }
+        .demo-hint { margin: 0; padding: 6px 12px; font-size: 13px; color: #666; background: #fafafa; }
+    </style>
+    <script src="js/report-shell.js" defer></script>
+</head>
+<body data-lab="6">
+
+    <header id="report-header"></header>
+    <nav id="labs-nav" aria-label="Навігація по лабораторних роботах"></nav>
+
+    <div class="report-layout">
+        <aside id="sidebar" class="sidebar" aria-label="Зміст звіту"></aside>
+
+        <main class="main-content">
+            <h2 style="text-align:center;">Звіт з Лабораторної роботи №6</h2>
+
+            <section id="topic1" data-nav="Тема, Мета. Місце розташування сайту, звіту">
+                <h3>Тема, мета. Місце розташування сайту, звіту</h3>
+                <p><strong>Тема:</strong> ПРОТОТИПИ. КЛАСИ. ОБ'ЄКТНА МОДЕЛЬ ДОКУМЕНТА (DOM). ПОДІЇ. ОБ'ЄКТ ПОДІЇ. ДЕЛЕГУВАННЯ ПОДІЙ.</p>
+                <p><strong>Мета:</strong> придбати практичні навички роботи з DOM, подіями, делегуванням подій.</p>
+                <p><strong>Постановка задачі:</strong> (1) у власному WEB-застосунку створити програмний код делегування подій: при виборі елемента в колекції елементів відкривається модальне вікно з описом цього елемента; (2) виконати завдання варіантів за Таблицею №1 засобами JavaScript; (3) підключити загальний файл <code>style.css</code> для всіх варіантів.</p>
+                <p><strong>Репозиторії:</strong></p>
+                <ul>
+                    <li><a href="https://github.com/KpiWebb/--45_appWEB-Uniatitskyi-Anton-FIOT-2026" target="_blank" rel="noopener noreferrer">Репозиторій власного WEB-застосунку</a></li>
+                    <li><a href="https://github.com/KpiWebb/--45_appRECORD-Uniatitskyi-Anton-FIOT-2026" target="_blank" rel="noopener noreferrer">Репозиторій звітного HTML-документа</a></li>
+                </ul>
+                <p><strong>Живі сторінки:</strong></p>
+                <ul>
+                    <li><a href="https://kpiwebb.github.io/--45_appWEB-Uniatitskyi-Anton-FIOT-2026/" target="_blank" rel="noopener noreferrer">Власний WEB-застосунок (TechStore)</a></li>
+                    <li><a href="https://kpiwebb.github.io/--45_appRECORD-Uniatitskyi-Anton-FIOT-2026/lab6.html" target="_blank" rel="noopener noreferrer">Даний звіт (ЛР №6)</a></li>
+                </ul>
+                <p>Номер у списку групи — 23 (непарний), тому виконано варіанти <strong>№1, 3, 5, 7, 8, 9, 10</strong>. Для всіх варіантів підключено спільний файл <code>lab6/style.css</code>.</p>
+
+                <table class="variant">
+                    <thead>
+                        <tr><th>Варіант</th><th>Тема</th><th>Файли</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Значення з поля введення</td><td><code>var1.html</code>, <code>js/var1.js</code></td></tr>
+                        <tr><td>3</td><td>Приховати / розкрити текст</td><td><code>var3.html</code>, <code>js/var3.js</code></td></tr>
+                        <tr><td>5</td><td>Клік у блоці #place</td><td><code>var5.html</code>, <code>js/var5.js</code></td></tr>
+                        <tr><td>7</td><td>Підрахунок категорій</td><td><code>var7.html</code>, <code>js/var7.js</code></td></tr>
+                        <tr><td>8</td><td>Форма логіна</td><td><code>var8.html</code>, <code>js/var8.js</code></td></tr>
+                        <tr><td>9</td><td>Зміна кольору фону</td><td><code>var9.html</code>, <code>js/var9.js</code></td></tr>
+                        <tr><td>10</td><td>Створення й очищення колекції</td><td><code>var10.html</code>, <code>js/var10.js</code></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="delegation" data-nav="Делегування подій (модальне вікно)">
+                <h3>Делегування подій: модальне вікно з описом товару</h3>
+                <p>У власному WEB-застосунку (TechStore) на контейнер зі списком товарів додано <strong>один</strong> обробник <code>click</code>. Через <code>event.target.closest(".product-card")</code> визначається картка, за її <code>data-id</code> знаходиться товар у масиві, після чого відкривається модальне вікно <code>&lt;dialog&gt;</code> з описом. Файли: <code>index.html</code>, <code>css/products.css</code>, <code>js/products.js</code> (репозиторій <code>appWEB</code>).</p>
+                <p><strong>Програмний код (HTML):</strong></p>
+                <pre><code>&lt;ul class="product-list" id="product-list"&gt;
+    &lt;li class="product-card" data-id="1"&gt;
+        &lt;h3&gt;Lenovo ThinkBook 14&lt;/h3&gt;
+        &lt;p class="product-category"&gt;Ноутбуки та ПК&lt;/p&gt;
+        &lt;p class="product-price"&gt;32 999 грн&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li class="product-card" data-id="2"&gt;
+        &lt;h3&gt;iPhone 15&lt;/h3&gt;
+        &lt;p class="product-category"&gt;Смартфони&lt;/p&gt;
+        &lt;p class="product-price"&gt;40 000 грн&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li class="product-card" data-id="3"&gt;
+        &lt;h3&gt;Samsung Galaxy S24&lt;/h3&gt;
+        &lt;p class="product-category"&gt;Смартфони&lt;/p&gt;
+        &lt;p class="product-price"&gt;35 000 грн&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li class="product-card" data-id="4"&gt;
+        &lt;h3&gt;Sony WH-1000XM5&lt;/h3&gt;
+        &lt;p class="product-category"&gt;Аудіотехніка&lt;/p&gt;
+        &lt;p class="product-price"&gt;12 000 грн&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li class="product-card" data-id="5"&gt;
+        &lt;h3&gt;Kingston Fury 16 GB DDR5&lt;/h3&gt;
+        &lt;p class="product-category"&gt;Комплектуючі&lt;/p&gt;
+        &lt;p class="product-price"&gt;2 800 грн&lt;/p&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                <p><strong>Програмний код (JavaScript):</strong></p>
+                <pre><code>/* ---------- ЛР6. Делегування подій: модальне вікно з описом товару ---------- */
+
+(function () {
+  const products = [
+    {
+      id: 1,
+      name: "Lenovo ThinkBook 14",
+      category: "Ноутбуки та ПК",
+      price: 32999,
+      description:
+        "Діловий ноутбук із процесором Intel Core i7, 32 GB оперативної пам'яті та SSD на 1 TB. Версія без TrackPoint, підходить для роботи й навчання.",
+    },
+    {
+      id: 2,
+      name: "iPhone 15",
+      category: "Смартфони",
+      price: 40000,
+      description:
+        "Смартфон з OLED-дисплеєм 6,1 дюйма, основною камерою 48 Мп і зарядкою через USB-C.",
+    },
+    {
+      id: 3,
+      name: "Samsung Galaxy S24",
+      category: "Смартфони",
+      price: 35000,
+      description:
+        "Флагманський Android-смартфон із яскравим AMOLED-екраном 120 Гц, потужним процесором і функціями на базі ШІ.",
+    },
+    {
+      id: 4,
+      name: "Sony WH-1000XM5",
+      category: "Аудіотехніка",
+      price: 12000,
+      description:
+        "Бездротові накладні навушники з ефективним шумозаглушенням і автономністю до 30 годин.",
+    },
+    {
+      id: 5,
+      name: "Kingston Fury 16 GB DDR5",
+      category: "Комплектуючі",
+      price: 2800,
+      description:
+        "Модуль оперативної пам'яті DDR5 на 16 GB для настільних ПК, підтримує розгін і має радіатор для охолодження.",
+    },
+  ];
+
+  const list = document.getElementById("product-list");
+  if (!list) return;
+
+  const TEMPLATE = `
+    &lt;dialog class="product-dialog" aria-labelledby="product-dialog-title"&gt;
+      &lt;h2 id="product-dialog-title"&gt;&lt;/h2&gt;
+      &lt;p class="product-dialog-category"&gt;&lt;/p&gt;
+      &lt;p class="product-dialog-description"&gt;&lt;/p&gt;
+      &lt;p class="product-dialog-price"&gt;&lt;/p&gt;
+      &lt;button type="button" class="product-dialog-close"&gt;Закрити&lt;/button&gt;
+    &lt;/dialog&gt;`;
+
+  document.body.insertAdjacentHTML("beforeend", TEMPLATE);
+
+  const dialog = document.querySelector(".product-dialog");
+  const titleEl = dialog.querySelector("#product-dialog-title");
+  const categoryEl = dialog.querySelector(".product-dialog-category");
+  const descriptionEl = dialog.querySelector(".product-dialog-description");
+  const priceEl = dialog.querySelector(".product-dialog-price");
+
+  function openProduct(product) {
+    titleEl.textContent = product.name;
+    categoryEl.textContent = product.category;
+    descriptionEl.textContent = product.description;
+    priceEl.textContent = `Ціна: ${product.price.toLocaleString("uk-UA")} грн`;
+    dialog.showModal();
+  }
+
+  // Делегування: один обробник на контейнер замість обробника на кожну картку
+  list.addEventListener("click", (event) =&gt; {
+    const card = event.target.closest(".product-card");
+    if (!card || !list.contains(card)) return;
+
+    const product = products.find((item) =&gt; item.id === Number(card.dataset.id));
+    if (!product) return;
+
+    openProduct(product);
+  });
+
+  dialog.querySelector(".product-dialog-close").addEventListener("click", () =&gt; {
+    dialog.close();
+  });
+
+  // Клік по затемненому фону закриває вікно
+  dialog.addEventListener("click", (event) =&gt; {
+    if (event.target === dialog) dialog.close();
+  });
+})();</code></pre>
+                <p><strong>Результат виконання:</strong></p>
+                <figure>
+                    <img class="screenshot" src="img/lab6-delegation.png" alt="Модальне вікно товару">
+                    <figcaption>Рис. 1. Делегування подій · модальне вікно</figcaption>
+                </figure>
+            </section>
+
+            <section id="var1" data-nav="Варіант 1">
+                <h3>Варіант 1. Значення з поля введення</h3>
+                <p>По кліку на кнопку «SHOW ME» значення поля введення виводиться в Console. Файли: <code>lab6/var1.html</code>, <code>lab6/js/var1.js</code>.</p>
+                <p><strong>Програмний код (HTML):</strong></p>
+                <pre><code>&lt;p&gt;Введіть щось і натисніть кнопку&lt;/p&gt;
+&lt;input type=&quot;text&quot; id=&quot;field&quot;&gt;
+&lt;button type=&quot;button&quot; id=&quot;show&quot;&gt;SHOW ME&lt;/button&gt;</code></pre>
+                <p><strong>Програмний код (JavaScript):</strong></p>
+                <pre><code>/* ---------- Варіант 1. Значення з поля введення ----------
+У звітному HTML-документі створити html-розмітку: текст, кнопка, поле введення. Натискання на кнопку "SHOW ME" має виводити значення з поля введення у консолі.
+*/
+
+const input = document.querySelector(&quot;#field&quot;);
+const button = document.querySelector(&quot;#show&quot;);
+
+button.addEventListener(&quot;click&quot;, () =&gt; {
+  console.log(input.value);
+});</code></pre>
+                <p><strong>Результат виконання:</strong></p>
+                <div class="demo">
+                    <div class="demo-bar">
+                        <span>Демо: <code>lab6/var1.html</code></span>
+                        <button type="button" class="demo-reload">Перезавантажити демо</button>
+                        <a href="lab6/var1.html" target="_blank" rel="noopener">Відкрити окремо ↗</a>
+                    </div>
+                    <iframe class="demo-frame" src="lab6/var1.html" title="Демо варіанту 1" style="height:130px"></iframe>
+                    <p class="demo-hint">Вивід у Console дивись у DevTools (F12) цієї сторінки: потрібно обрати контекст фрейму або відкрити демо окремо.</p>
+                </div>
+                <figure>
+                    <img class="screenshot" src="img/lab6-var1.png" alt="Варіант 1">
+                    <figcaption>Рис. 2. Варіант 1</figcaption>
+                </figure>
+            </section>
+
+            <section id="var3" data-nav="Варіант 3">
+                <h3>Варіант 3. Приховати / розкрити текст</h3>
+                <p>Тип поля перемикається між <code>text</code> і <code>password</code>, а текст кнопки змінюється на «Розкрити» / «Приховати». Файли: <code>lab6/var3.html</code>, <code>lab6/js/var3.js</code>.</p>
+                <p><strong>Програмний код (HTML):</strong></p>
+                <pre><code>&lt;p&gt;Пароль:&lt;/p&gt;
+&lt;input type=&quot;text&quot; id=&quot;field&quot;&gt;
+&lt;button type=&quot;button&quot; id=&quot;toggle&quot;&gt;Приховати&lt;/button&gt;</code></pre>
+                <p><strong>Програмний код (JavaScript):</strong></p>
+                <pre><code>/* ---------- Варіант 3. Приховати / розкрити текст ----------
+Кнопка "Приховати" ховає текст, виводячи зірочки замість введеної інформації, замінює назву кнопки на "Розкрити"; при повторному натисканні текст знову стає доступним і кнопка набуває початкового вигляду.
+*/
+
+const input = document.querySelector(&quot;#field&quot;);
+const button = document.querySelector(&quot;#toggle&quot;);
+
+button.addEventListener(&quot;click&quot;, () =&gt; {
+  const hide = input.type === &quot;text&quot;;
+  input.type = hide ? &quot;password&quot; : &quot;text&quot;;
+  button.textContent = hide ? &quot;Розкрити&quot; : &quot;Приховати&quot;;
+});</code></pre>
+                <p><strong>Результат виконання:</strong></p>
+                <div class="demo">
+                    <div class="demo-bar">
+                        <span>Демо: <code>lab6/var3.html</code></span>
+                        <button type="button" class="demo-reload">Перезавантажити демо</button>
+                        <a href="lab6/var3.html" target="_blank" rel="noopener">Відкрити окремо ↗</a>
+                    </div>
+                    <iframe class="demo-frame" src="lab6/var3.html" title="Демо варіанту 3" style="height:130px"></iframe>
+                    <p class="demo-hint">Вивід у Console дивись у DevTools (F12) цієї сторінки: потрібно обрати контекст фрейму або відкрити демо окремо.</p>
+                </div>
+                <figure>
+                    <img class="screenshot" src="img/lab6-var3.png" alt="Варіант 3">
+                    <figcaption>Рис. 3. Варіант 3</figcaption>
+                </figure>
+            </section>
+
+            <section id="var5" data-nav="Варіант 5">
+                <h3>Варіант 5. Клік у блоці #place</h3>
+                <p>Слухач <code>click</code> стоїть на <code>window</code>. Метод <code>contains()</code> перевіряє, чи ціль кліку знаходиться всередині <code>#place</code>. Файли: <code>lab6/var5.html</code>, <code>lab6/js/var5.js</code>.</p>
+                <p><strong>Програмний код (HTML):</strong></p>
+                <pre><code>&lt;p class=&quot;taskTitle&quot;&gt;Клікніть у зелений прямокутник&lt;/p&gt;
+&lt;div id=&quot;place&quot;&gt;&lt;/div&gt;</code></pre>
+                <p><strong>Програмний код (JavaScript):</strong></p>
+                <pre><code>/* ---------- Варіант 5. Клік у блоці #place ----------
+Додайте слухач кліку на window і визначте, чи клікнув користувач у div з id="place". Якщо користувач клікнув на зеленому прямокутнику — у консолі виведе true, у протилежному випадку — false.
+*/
+
+const place = document.querySelector(&quot;#place&quot;);
+
+window.addEventListener(&quot;click&quot;, (event) =&gt; {
+  console.log(place.contains(event.target));
+});</code></pre>
+                <p><strong>Результат виконання:</strong></p>
+                <div class="demo">
+                    <div class="demo-bar">
+                        <span>Демо: <code>lab6/var5.html</code></span>
+                        <button type="button" class="demo-reload">Перезавантажити демо</button>
+                        <a href="lab6/var5.html" target="_blank" rel="noopener">Відкрити окремо ↗</a>
+                    </div>
+                    <iframe class="demo-frame" src="lab6/var5.html" title="Демо варіанту 5" style="height:220px"></iframe>
+                    <p class="demo-hint">Вивід у Console дивись у DevTools (F12) цієї сторінки: потрібно обрати контекст фрейму або відкрити демо окремо.</p>
+                </div>
+                <figure>
+                    <img class="screenshot" src="img/lab6-var5.png" alt="Варіант 5">
+                    <figcaption>Рис. 4. Варіант 5</figcaption>
+                </figure>
+            </section>
+
+            <section id="var7" data-nav="Варіант 7">
+                <h3>Варіант 7. Підрахунок категорій</h3>
+                <p>Кількість категорій береться з <code>querySelectorAll</code>, а для кожної категорії через <code>forEach()</code> виводиться заголовок і кількість вкладених <code>li</code>. Файли: <code>lab6/var7.html</code>, <code>lab6/js/var7.js</code>.</p>
+                <p><strong>Програмний код (HTML):</strong></p>
+                <pre><code>&lt;ul id=&quot;categories&quot;&gt;
+  &lt;li class=&quot;item&quot;&gt;
+    &lt;h2&gt;Animals&lt;/h2&gt;
+    &lt;ul&gt;&lt;li&gt;Cat&lt;/li&gt;&lt;li&gt;Hamster&lt;/li&gt;&lt;li&gt;Horse&lt;/li&gt;&lt;li&gt;Parrot&lt;/li&gt;&lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;item&quot;&gt;
+    &lt;h2&gt;Products&lt;/h2&gt;
+    &lt;ul&gt;&lt;li&gt;Bread&lt;/li&gt;&lt;li&gt;Prasley&lt;/li&gt;&lt;li&gt;Cheese&lt;/li&gt;&lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;item&quot;&gt;
+    &lt;h2&gt;Technologies&lt;/h2&gt;
+    &lt;ul&gt;&lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;li&gt;JavaScript&lt;/li&gt;&lt;li&gt;React&lt;/li&gt;&lt;li&gt;Node.js&lt;/li&gt;&lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                <p><strong>Програмний код (JavaScript):</strong></p>
+                <pre><code>/* ---------- Варіант 7. Підрахунок категорій ----------
+HTML містить список категорій ul#categories. Порахувати й вивести в консоль кількість категорій (li.item). Для кожного li.item знайти й вивести текст заголовка (h2) і кількість вкладених li. Використати forEach() і властивості навігації по DOM.
+*/
+
+const items = document.querySelectorAll(&quot;#categories &gt; li.item&quot;);
+console.log(`Number of categories: ${items.length}`);
+
+items.forEach((item) =&gt; {
+  const title = item.querySelector(&quot;h2&quot;).textContent;
+  const count = item.querySelectorAll(&quot;li&quot;).length;
+  console.log(`Category: ${title}`);
+  console.log(`Elements: ${count}`);
+});</code></pre>
+                <p><strong>Результат виконання:</strong></p>
+                <div class="demo">
+                    <div class="demo-bar">
+                        <span>Демо: <code>lab6/var7.html</code></span>
+                        <button type="button" class="demo-reload">Перезавантажити демо</button>
+                        <a href="lab6/var7.html" target="_blank" rel="noopener">Відкрити окремо ↗</a>
+                    </div>
+                    <iframe class="demo-frame" src="lab6/var7.html" title="Демо варіанту 7" style="height:330px"></iframe>
+                    <p class="demo-hint">Вивід у Console дивись у DevTools (F12) цієї сторінки: потрібно обрати контекст фрейму або відкрити демо окремо.</p>
+                </div>
+                <figure>
+                    <img class="screenshot" src="img/lab6-var7.png" alt="Варіант 7">
+                    <figcaption>Рис. 5. Варіант 7</figcaption>
+                </figure>
+            </section>
+
+            <section id="var8" data-nav="Варіант 8">
+                <h3>Варіант 8. Форма логіна</h3>
+                <p>Валідація виконується в JS. Значення беруться через <code>form.elements</code>, обрізаються <code>trim()</code>, об'єкт виводиться в Console, форма очищається <code>reset()</code>. Файли: <code>lab6/var8.html</code>, <code>lab6/js/var8.js</code>.</p>
+                <p><strong>Програмний код (HTML):</strong></p>
+                <pre><code>&lt;form class=&quot;login-form&quot;&gt;
+  &lt;label&gt;Email &lt;input type=&quot;email&quot; name=&quot;email&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;Password &lt;input type=&quot;password&quot; name=&quot;password&quot;&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Log in&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                <p><strong>Програмний код (JavaScript):</strong></p>
+                <pre><code>/* ---------- Варіант 8. Форма логіна ----------
+Обробка форми form.login-form за подією submit без перезавантаження сторінки. Якщо є незаповнені поля — alert 'All form fields must be filled in' (без атрибута required). Інакше зібрати значення полів в об'єкт (ключ — name інпута, значення — trim()), використовуючи elements; вивести об'єкт у консоль і очистити форму методом reset.
+*/
+
+const form = document.querySelector(&quot;.login-form&quot;);
+
+form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+  event.preventDefault();
+
+  const email = form.elements.email.value.trim();
+  const password = form.elements.password.value.trim();
+
+  if (email === &quot;&quot; || password === &quot;&quot;) {
+    alert(&quot;All form fields must be filled in&quot;);
+    return;
+  }
+
+  const data = { email, password };
+  console.log(data);
+  form.reset();
+});</code></pre>
+                <p><strong>Результат виконання:</strong></p>
+                <div class="demo">
+                    <div class="demo-bar">
+                        <span>Демо: <code>lab6/var8.html</code></span>
+                        <button type="button" class="demo-reload">Перезавантажити демо</button>
+                        <a href="lab6/var8.html" target="_blank" rel="noopener">Відкрити окремо ↗</a>
+                    </div>
+                    <iframe class="demo-frame" src="lab6/var8.html" title="Демо варіанту 8" style="height:150px"></iframe>
+                    <p class="demo-hint">Вивід у Console дивись у DevTools (F12) цієї сторінки: потрібно обрати контекст фрейму або відкрити демо окремо.</p>
+                </div>
+                <figure>
+                    <img class="screenshot" src="img/lab6-var8.png" alt="Варіант 8">
+                    <figcaption>Рис. 6. Варіант 8</figcaption>
+                </figure>
+            </section>
+
+            <section id="var9" data-nav="Варіант 9">
+                <h3>Варіант 9. Зміна кольору фону</h3>
+                <p>По кліку генерується випадковий hex-колір, який встановлюється як <code>body.style.backgroundColor</code> і записується в <code>span.color</code>. У демо нижче змінюється фон самого фрейму. Файли: <code>lab6/var9.html</code>, <code>lab6/js/var9.js</code>.</p>
+                <p><strong>Програмний код (HTML):</strong></p>
+                <pre><code>&lt;div class=&quot;widget&quot;&gt;
+  &lt;p&gt;Background color: &lt;span class=&quot;color&quot;&gt;-&lt;/span&gt;&lt;/p&gt;
+  &lt;button type=&quot;button&quot; class=&quot;change-color&quot;&gt;Change color&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                <p><strong>Програмний код (JavaScript):</strong></p>
+                <pre><code>/* ---------- Варіант 9. Зміна кольору фону ----------
+Змінити колір фону елемента body через інлайн-стиль по кліку на button.change-color і задати це значення кольору текстовим вмістом для span.color. Для генерування кольору використати getRandomHexColor().
+*/
+
+function getRandomHexColor() {
+  return `#${Math.floor(Math.random() * 16777215).toString(16).padStart(6, 0)}`;
+}
+
+const button = document.querySelector(&quot;.change-color&quot;);
+const colorLabel = document.querySelector(&quot;.color&quot;);
+
+button.addEventListener(&quot;click&quot;, () =&gt; {
+  const color = getRandomHexColor();
+  document.body.style.backgroundColor = color;
+  colorLabel.textContent = color;
+});</code></pre>
+                <p><strong>Результат виконання:</strong></p>
+                <div class="demo">
+                    <div class="demo-bar">
+                        <span>Демо: <code>lab6/var9.html</code></span>
+                        <button type="button" class="demo-reload">Перезавантажити демо</button>
+                        <a href="lab6/var9.html" target="_blank" rel="noopener">Відкрити окремо ↗</a>
+                    </div>
+                    <iframe class="demo-frame" src="lab6/var9.html" title="Демо варіанту 9" style="height:200px"></iframe>
+                    <p class="demo-hint">Вивід у Console дивись у DevTools (F12) цієї сторінки: потрібно обрати контекст фрейму або відкрити демо окремо.</p>
+                </div>
+                <figure>
+                    <img class="screenshot" src="img/lab6-var9.png" alt="Варіант 9">
+                    <figcaption>Рис. 7. Варіант 9</figcaption>
+                </figure>
+            </section>
+
+            <section id="var10" data-nav="Варіант 10">
+                <h3>Варіант 10. Створення й очищення колекції</h3>
+                <p>Значення перевіряється на діапазон 1–100. <code>createBoxes(amount)</code> створює квадрати зростаючого розміру з випадковим кольором, <code>destroyBoxes()</code> очищає <code>#boxes</code>. Файли: <code>lab6/var10.html</code>, <code>lab6/js/var10.js</code>.</p>
+                <p><strong>Програмний код (HTML):</strong></p>
+                <pre><code>&lt;div id=&quot;controls&quot;&gt;
+  &lt;input type=&quot;number&quot; min=&quot;1&quot; max=&quot;100&quot; step=&quot;1&quot; /&gt;
+  &lt;button type=&quot;button&quot; data-create&gt;Create&lt;/button&gt;
+  &lt;button type=&quot;button&quot; data-destroy&gt;Destroy&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id=&quot;boxes&quot;&gt;&lt;/div&gt;</code></pre>
+                <p><strong>Програмний код (JavaScript):</strong></p>
+                <pre><code>/* ---------- Варіант 10. Створення й очищення колекції ----------
+Input для кількості елементів, кнопки Create і Destroy. Create — після валідації (1–100) рендерить колекцію div у #boxes (перший 30x30px, кожен наступний більший на 10px, випадковий колір фону), очищає input; повторне натискання рендерить нову колекцію поверх старої. Функції createBoxes(amount) і destroyBoxes().
+*/
+
+function getRandomHexColor() {
+  return `#${Math.floor(Math.random() * 16777215).toString(16).padStart(6, 0)}`;
+}
+
+const input = document.querySelector(&quot;#controls input&quot;);
+const createBtn = document.querySelector(&quot;[data-create]&quot;);
+const destroyBtn = document.querySelector(&quot;[data-destroy]&quot;);
+const boxes = document.querySelector(&quot;#boxes&quot;);
+
+function createBoxes(amount) {
+  destroyBoxes();
+  const fragment = document.createDocumentFragment();
+  for (let i = 0; i &lt; amount; i++) {
+    const box = document.createElement(&quot;div&quot;);
+    const size = 30 + i * 10;
+    box.style.width = `${size}px`;
+    box.style.height = `${size}px`;
+    box.style.backgroundColor = getRandomHexColor();
+    fragment.append(box);
+  }
+  boxes.append(fragment);
+}
+
+function destroyBoxes() {
+  boxes.innerHTML = &quot;&quot;;
+}
+
+createBtn.addEventListener(&quot;click&quot;, () =&gt; {
+  const amount = Number(input.value);
+  if (!Number.isInteger(amount) || amount &lt; 1 || amount &gt; 100) return;
+  createBoxes(amount);
+  input.value = &quot;&quot;;
+});
+
+destroyBtn.addEventListener(&quot;click&quot;, destroyBoxes);</code></pre>
+                <p><strong>Результат виконання:</strong></p>
+                <div class="demo">
+                    <div class="demo-bar">
+                        <span>Демо: <code>lab6/var10.html</code></span>
+                        <button type="button" class="demo-reload">Перезавантажити демо</button>
+                        <a href="lab6/var10.html" target="_blank" rel="noopener">Відкрити окремо ↗</a>
+                    </div>
+                    <iframe class="demo-frame" src="lab6/var10.html" title="Демо варіанту 10" style="height:420px"></iframe>
+                    <p class="demo-hint">Вивід у Console дивись у DevTools (F12) цієї сторінки: потрібно обрати контекст фрейму або відкрити демо окремо.</p>
+                </div>
+                <figure>
+                    <img class="screenshot" src="img/lab6-var10.png" alt="Варіант 10">
+                    <figcaption>Рис. 8. Варіант 10</figcaption>
+                </figure>
+            </section>
+
+            <section id="topic-end" data-nav="ВИСНОВКИ">
+                <h3>ВИСНОВКИ</h3>
+                <p>Під час виконання лабораторної роботи було набуто практичних навичок роботи з об'єктною моделлю документа (DOM) та подіями в JavaScript. Освоєно пошук елементів за допомогою <code>querySelector()</code> і <code>querySelectorAll()</code>, навігацію по дереві DOM (<code>closest()</code>, <code>contains()</code>, вкладені вибірки елементів) та читання й зміну вмісту елементів через <code>textContent</code>, <code>value</code>, <code>type</code> і властивість <code>style</code>.</p>
+                <p>Вивчено механізм подій: підписку через <code>addEventListener()</code>, об'єкт події (<code>event.target</code>, <code>preventDefault()</code>) та різницю між обробником на конкретному елементі й на <code>window</code>. На практиці реалізовано обробку відправлення форми без перезавантаження сторінки, власну валідацію полів засобами JavaScript, а також доступ до полів форми через властивість <code>elements</code> і очищення форми методом <code>reset()</code>.</p>
+                <p>Реалізовано делегування подій: замість окремого обробника на кожній картці товару один слухач <code>click</code> на контейнері визначає потрібну картку за допомогою <code>closest()</code> і відкриває модальне вікно з описом товару. Такий підхід зменшує кількість обробників і працює також для елементів, доданих у DOM пізніше.</p>
+                <p>Також опановано динамічне створення та видалення елементів у DOM: <code>createElement()</code>, <code>append()</code>, <code>DocumentFragment</code>, очищення вмісту контейнера. У завданні з колекцією елементів додатково реалізовано перевірку допустимого діапазону значень (1–100) перед рендером, обчислення розмірів у циклі та генерацію випадкових кольорів.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer id="report-footer"></footer>
+
+    <script>
+        document.querySelectorAll(".demo-reload").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const frame = btn.closest(".demo").querySelector("iframe");
+                frame.src = frame.src;
+            });
+        });
+    </script>
+</body>
+</html>
