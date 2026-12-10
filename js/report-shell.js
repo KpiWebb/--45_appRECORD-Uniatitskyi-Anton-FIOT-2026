@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
         { id: "4", title: "Лабораторна<br>робота №4", href: "lab4.html" },
         { id: "5", title: "Лабораторна<br>робота №5", href: "lab5.html" },
         { id: "6", title: "Лабораторна<br>робота №6", href: "lab6.html" },
-        { id: "7", title: "Лабораторна<br>робота №7", href: "#", disabled: true },
+        { id: "7", title: "Лабораторна<br>робота №7", href: "lab7.html" },
         { id: "8", title: "Лабораторна<br>робота №8", href: "#", disabled: true },
         { id: "9", title: "Лабораторна<br>робота №9", href: "#", disabled: true },
     ];

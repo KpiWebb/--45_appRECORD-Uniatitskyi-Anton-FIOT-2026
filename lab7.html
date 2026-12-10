@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Звіт з лабораторної роботи №7</title>
+    <link rel="stylesheet" href="css/report.css">
+    <style>
+        .demo { border: 1px solid #ccc; border-radius: 6px; margin: 12px 0; overflow: hidden; }
+        .demo-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 8px 12px; background: #f3f3f3; font-size: 14px; }
+        .demo-bar a { margin-left: auto; }
+        .demo-frame { width: 100%; border: 0; display: block; background: #fff; }
+    </style>
+    <script src="js/report-shell.js" defer></script>
+</head>
+<body data-lab="7">
+
+    <header id="report-header"></header>
+    <nav id="labs-nav" aria-label="Навігація по лабораторних роботах"></nav>
+
+    <div class="report-layout">
+        <aside id="sidebar" class="sidebar" aria-label="Зміст звіту"></aside>
+
+        <main class="main-content">
+            <h2 style="text-align:center;">Звіт з Лабораторної роботи №7</h2>
+
+            <section id="topic1" data-nav="Тема, Мета. Місце розташування сайту, звіту">
+                <h3>Тема, мета. Місце розташування сайту, звіту</h3>
+                <p><strong>Тема:</strong> WEB-СХОВИЩЕ. WEB STORAGE API. МОДУЛЬНІСТЬ КОДУ. NODE.JS. JSON. АСИНХРОННІСТЬ. ПРОМІСИ. HTTP-ЗАПИТИ. REST API. AJAX. КРОС-ДОМЕННІ ЗАПИТИ. ПАГІНАЦІЯ. CRUD</p>
+                <p><strong>Мета:</strong> придбати практичні навички роботи з Web Storage API та форматом JSON, створення кошика та пагінації у власному застосунку, створення галереї зображень із модальним вікном (бібліотека basicLightbox), закріпити навички роботи з делегуванням подій та модульністю коду.</p>
+                <p><strong>Постановка задачі:</strong> (1) у власному застосунку створити кошик і виконати пагінацію на визначену кількість елементів; створити окремий репозиторій, живу сторінку, виконати верстку галереї за макетом із Figma, динамічно згенерувати розмітку з масиву <code>images</code>, використати делегування подій і бібліотеку basicLightbox; (2) створити форму зворотного зв'язку, яка зберігає дані у <code>localStorage</code> під ключем <code>"feedback-form-state"</code>.</p>
+                <p><strong>Репозиторії:</strong></p>
+                <ul>
+                    <li><a href="https://github.com/KpiWebb/--45_appWEB-Uniatitskyi-Anton-FIOT-2026" target="_blank" rel="noopener noreferrer">Репозиторій власного WEB-застосунку (кошик, пагінація)</a></li>
+                    <li><a href="https://github.com/KpiWebb/IO-45_lab7-gallery-Uniatitskyi-Anton-FIOT-2026" target="_blank" rel="noopener noreferrer">Репозиторій галереї та форми зворотного зв'язку</a></li>
+                    <li><a href="https://github.com/KpiWebb/--45_appRECORD-Uniatitskyi-Anton-FIOT-2026" target="_blank" rel="noopener noreferrer">Репозиторій звітного HTML-документа</a></li>
+                </ul>
+                <p><strong>Живі сторінки:</strong></p>
+                <ul>
+                    <li><a href="https://kpiwebb.github.io/--45_appWEB-Uniatitskyi-Anton-FIOT-2026/" target="_blank" rel="noopener noreferrer">Власний WEB-застосунок (TechStore)</a></li>
+                    <li><a href="https://kpiwebb.github.io/IO-45_lab7-gallery-Uniatitskyi-Anton-FIOT-2026/index.html" target="_blank" rel="noopener noreferrer">Галерея зображень</a></li>
+                    <li><a href="https://kpiwebb.github.io/IO-45_lab7-gallery-Uniatitskyi-Anton-FIOT-2026/2-form.html" target="_blank" rel="noopener noreferrer">Форма зворотного зв'язку</a></li>
+                    <li><a href="https://kpiwebb.github.io/--45_appRECORD-Uniatitskyi-Anton-FIOT-2026/lab7.html" target="_blank" rel="noopener noreferrer">Даний звіт (ЛР №7)</a></li>
+                </ul>
+                <p>Номер у списку групи — 23. Для кожного завдання нижче наведено програмний код, демонстрацію працюючої сторінки та скріни результатів.</p>
+
+                <table class="variant">
+                    <thead>
+                        <tr><th>Завдання</th><th>Що реалізовано</th><th>Репозиторій</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1.1</td><td>Кошик (localStorage) і пагінація каталогу по 3 елементи</td><td><code>appWEB</code></td></tr>
+                        <tr><td>1.2</td><td>Галерея, делегування, basicLightbox</td><td><code>IO-45_lab7-gallery-Uniatitskyi-Anton-FIOT-2026</code></td></tr>
+                        <tr><td>2</td><td>Форма зворотного зв'язку, збереження в localStorage</td><td><code>IO-45_lab7-gallery-Uniatitskyi-Anton-FIOT-2026</code></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="cart" data-nav="Кошик і пагінація">
+                <h3>Завдання 1.1. Кошик і пагінація у власному застосунку (TechStore)</h3>
+                <p>У власному WEB-застосунку створено кошик. Товари додаються кнопкою «У кошик» на картці, а склад кошика (<code>{ id, qty }</code>) зберігається у <code>localStorage</code> під ключем <code>techstore-cart</code> у форматі JSON (<code>JSON.stringify</code> / <code>JSON.parse</code>), тому після оновлення сторінки кошик не втрачається. Каталог із 8 товарів розбито на сторінки по <strong>3 елементи</strong> (3 сторінки), перемикання виконується кнопками «‹ 1 2 3 ›». Код розділено на ES-модулі: <code>data.js</code> (дані), <code>cart.js</code> (сховище), <code>cart-ui.js</code> (відображення кошика), <code>products.js</code> (каталог, пагінація, модальне вікно). Події обробляються делегуванням: на <code>ul#product-list</code>, <code>nav#pagination</code> та <code>ul#cart-list</code> по одному слухачу.</p>
+                <p>Файли (репозиторій <code>appWEB</code>): <code>index.html</code>, <code>css/products.css</code>, <code>js/data.js</code>, <code>js/cart.js</code>, <code>js/cart-ui.js</code>, <code>js/products.js</code>.</p>
+                <p><strong>Програмний код (HTML, фрагмент index.html):</strong></p>
+                <pre><code>&lt;div class="card"&gt;
+    &lt;h2&gt;Каталог&lt;/h2&gt;
+    &lt;p class="catalog-hint"&gt;Натисніть на товар, щоб побачити опис, або додайте його в кошик.&lt;/p&gt;
+    &lt;ul class="product-list" id="product-list"&gt;&lt;/ul&gt;
+    &lt;nav class="pagination" id="pagination" aria-label="Пагінація каталогу"&gt;&lt;/nav&gt;
+&lt;/div&gt;
+
+&lt;div class="card" id="cart"&gt;
+    &lt;h2&gt;Кошик (&lt;span id="cart-count"&gt;0&lt;/span&gt;)&lt;/h2&gt;
+    &lt;ul class="cart-list" id="cart-list"&gt;&lt;/ul&gt;
+    &lt;p class="cart-total" id="cart-total"&gt;&lt;/p&gt;
+    &lt;button type="button" id="cart-clear" hidden&gt;Очистити кошик&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                <p><strong>Програмний код (js/data.js):</strong></p>
+                <pre><code>export const products = [
+  { id: 1, name: "Lenovo ThinkBook 14", category: "Ноутбуки та ПК", price: 32999,
+    description: "Діловий ноутбук із процесором Intel Core i7, 32 GB оперативної пам'яті та SSD на 1 TB. Версія без TrackPoint, підходить для роботи й навчання." },
+  { id: 2, name: "iPhone 15", category: "Смартфони", price: 40000,
+    description: "Смартфон з OLED-дисплеєм 6,1 дюйма, основною камерою 48 Мп і зарядкою через USB-C." },
+  { id: 3, name: "Samsung Galaxy S24", category: "Смартфони", price: 35000,
+    description: "Флагманський Android-смартфон із яскравим AMOLED-екраном 120 Гц, потужним процесором і функціями на базі ШІ." },
+  { id: 4, name: "Sony WH-1000XM5", category: "Аудіотехніка", price: 12000,
+    description: "Бездротові накладні навушники з ефективним шумозаглушенням і автономністю до 30 годин." },
+  { id: 5, name: "Kingston Fury 16 GB DDR5", category: "Комплектуючі", price: 2800,
+    description: "Модуль оперативної пам'яті DDR5 на 16 GB для настільних ПК, підтримує розгін і має радіатор для охолодження." },
+  { id: 6, name: "Xiaomi 13T", category: "Смартфони", price: 20000,
+    description: "Смартфон із 144-герцовим AMOLED-дисплеєм, камерою Leica та швидкою зарядкою 67 Вт." },
+  { id: 7, name: "JBL Tune 770NC", category: "Аудіотехніка", price: 3500,
+    description: "Бездротові навушники з активним шумозаглушенням і автономністю до 70 годин." },
+  { id: 8, name: "Samsung 980 Pro 1 TB", category: "Комплектуючі", price: 4200,
+    description: "Швидкий NVMe SSD формату M.2 на 1 TB зі швидкістю читання до 7000 МБ/с." },
+];</code></pre>
+                <p><strong>Програмний код (js/cart.js):</strong></p>
+                <pre><code>/* Кошик: зберігання в localStorage (Web Storage API) */
+
+const STORAGE_KEY = "techstore-cart";
+
+function read() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+function write(cart) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+}
+
+export function getCart() {
+  return read();
+}
+
+export function addToCart(id) {
+  const cart = read();
+  const item = cart.find((entry) =&gt; entry.id === id);
+  if (item) item.qty += 1;
+  else cart.push({ id, qty: 1 });
+  write(cart);
+}
+
+export function changeQty(id, delta) {
+  const cart = read();
+  const item = cart.find((entry) =&gt; entry.id === id);
+  if (!item) return;
+  item.qty += delta;
+  write(item.qty &gt; 0 ? cart : cart.filter((entry) =&gt; entry.id !== id));
+}
+
+export function removeFromCart(id) {
+  write(read().filter((entry) =&gt; entry.id !== id));
+}
+
+export function clearCart() {
+  localStorage.removeItem(STORAGE_KEY);
+}</code></pre>
+                <p><strong>Програмний код (js/cart-ui.js):</strong></p>
+                <pre><code>/* Кошик: відображення та керування */
+
+import { products } from "./data.js";
+import { getCart, changeQty, removeFromCart, clearCart } from "./cart.js";
+
+const listEl = document.getElementById("cart-list");
+const totalEl = document.getElementById("cart-total");
+const countEl = document.getElementById("cart-count");
+const clearBtn = document.getElementById("cart-clear");
+
+const format = (value) =&gt; value.toLocaleString("uk-UA");
+
+export function renderCart() {
+  const rows = getCart()
+    .map(({ id, qty }) =&gt; ({ product: products.find((p) =&gt; p.id === id), qty }))
+    .filter(({ product }) =&gt; product);
+
+  if (rows.length === 0) {
+    listEl.innerHTML = '&lt;li class="cart-empty"&gt;Кошик порожній&lt;/li&gt;';
+  } else {
+    listEl.innerHTML = rows
+      .map(
+        ({ product, qty }) =&gt; `
+      &lt;li class="cart-item" data-id="${product.id}"&gt;
+        &lt;span class="cart-item-name"&gt;${product.name}&lt;/span&gt;
+        &lt;span class="cart-item-sum"&gt;${format(product.price * qty)} грн&lt;/span&gt;
+        &lt;span class="cart-item-controls"&gt;
+          &lt;button type="button" class="qty-btn" data-action="dec" aria-label="Менше"&gt;−&lt;/button&gt;
+          &lt;span class="cart-item-qty"&gt;${qty}&lt;/span&gt;
+          &lt;button type="button" class="qty-btn" data-action="inc" aria-label="Більше"&gt;+&lt;/button&gt;
+          &lt;button type="button" class="qty-btn qty-remove" data-action="remove" aria-label="Видалити"&gt;×&lt;/button&gt;
+        &lt;/span&gt;
+      &lt;/li&gt;`
+      )
+      .join("");
+  }
+
+  const total = rows.reduce((sum, { product, qty }) =&gt; sum + product.price * qty, 0);
+  const count = rows.reduce((sum, { qty }) =&gt; sum + qty, 0);
+  totalEl.textContent = `Разом: ${format(total)} грн`;
+  countEl.textContent = count;
+  clearBtn.hidden = rows.length === 0;
+}
+
+export function initCartUI() {
+  // Делегування: один обробник на список кошика
+  listEl.addEventListener("click", (event) =&gt; {
+    const button = event.target.closest("[data-action]");
+    if (!button) return;
+
+    const id = Number(button.closest(".cart-item").dataset.id);
+    const { action } = button.dataset;
+
+    if (action === "inc") changeQty(id, 1);
+    if (action === "dec") changeQty(id, -1);
+    if (action === "remove") removeFromCart(id);
+    renderCart();
+  });
+
+  clearBtn.addEventListener("click", () =&gt; {
+    clearCart();
+    renderCart();
+  });
+
+  renderCart();
+}</code></pre>
+                <p><strong>Програмний код (js/products.js):</strong></p>
+                <pre><code>/* Каталог: пагінація, делегування подій, модальне вікно, додавання в кошик */
+
+import { products } from "./data.js";
+import { addToCart } from "./cart.js";
+import { initCartUI, renderCart } from "./cart-ui.js";
+
+const PER_PAGE = 3;
+let currentPage = 1;
+
+const list = document.getElementById("product-list");
+const pagination = document.getElementById("pagination");
+const totalPages = Math.ceil(products.length / PER_PAGE);
+
+/* ---------- відображення каталогу ---------- */
+
+function renderCatalog() {
+  const start = (currentPage - 1) * PER_PAGE;
+  const pageItems = products.slice(start, start + PER_PAGE);
+
+  list.innerHTML = pageItems
+    .map(
+      ({ id, name, category, price }) =&gt; `
+    &lt;li class="product-card" data-id="${id}"&gt;
+      &lt;h3&gt;${name}&lt;/h3&gt;
+      &lt;p class="product-category"&gt;${category}&lt;/p&gt;
+      &lt;p class="product-price"&gt;${price.toLocaleString("uk-UA")} грн&lt;/p&gt;
+      &lt;button type="button" class="add-to-cart"&gt;У кошик&lt;/button&gt;
+    &lt;/li&gt;`
+    )
+    .join("");
+}
+
+function renderPagination() {
+  let html = `&lt;button type="button" class="page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}&gt;‹&lt;/button&gt;`;
+  for (let page = 1; page &lt;= totalPages; page += 1) {
+    html += `&lt;button type="button" class="page-btn${page === currentPage ? " active" : ""}" data-page="${page}"&gt;${page}&lt;/button&gt;`;
+  }
+  html += `&lt;button type="button" class="page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}&gt;›&lt;/button&gt;`;
+  pagination.innerHTML = html;
+}
+
+function goToPage(page) {
+  if (page &lt; 1 || page &gt; totalPages) return;
+  currentPage = page;
+  renderCatalog();
+  renderPagination();
+}
+
+/* ---------- модальне вікно ---------- */
+
+document.body.insertAdjacentHTML(
+  "beforeend",
+  `
+  &lt;dialog class="product-dialog" aria-labelledby="product-dialog-title"&gt;
+    &lt;h2 id="product-dialog-title"&gt;&lt;/h2&gt;
+    &lt;p class="product-dialog-category"&gt;&lt;/p&gt;
+    &lt;p class="product-dialog-description"&gt;&lt;/p&gt;
+    &lt;p class="product-dialog-price"&gt;&lt;/p&gt;
+    &lt;button type="button" class="product-dialog-close"&gt;Закрити&lt;/button&gt;
+  &lt;/dialog&gt;`
+);
+
+const dialog = document.querySelector(".product-dialog");
+
+function openProduct(product) {
+  dialog.querySelector("#product-dialog-title").textContent = product.name;
+  dialog.querySelector(".product-dialog-category").textContent = product.category;
+  dialog.querySelector(".product-dialog-description").textContent = product.description;
+  dialog.querySelector(".product-dialog-price").textContent =
+    `Ціна: ${product.price.toLocaleString("uk-UA")} грн`;
+  dialog.showModal();
+}
+
+dialog.querySelector(".product-dialog-close").addEventListener("click", () =&gt; dialog.close());
+dialog.addEventListener("click", (event) =&gt; {
+  if (event.target === dialog) dialog.close();
+});
+
+/* ---------- делегування подій ---------- */
+
+list.addEventListener("click", (event) =&gt; {
+  const card = event.target.closest(".product-card");
+  if (!card || !list.contains(card)) return;
+
+  const id = Number(card.dataset.id);
+
+  if (event.target.closest(".add-to-cart")) {
+    addToCart(id);
+    renderCart();
+    return;
+  }
+
+  const product = products.find((item) =&gt; item.id === id);
+  if (product) openProduct(product);
+});
+
+pagination.addEventListener("click", (event) =&gt; {
+  const button = event.target.closest("[data-page]");
+  if (!button || button.disabled) return;
+  goToPage(Number(button.dataset.page));
+});
+
+/* ---------- старт ---------- */
+
+renderCatalog();
+renderPagination();
+initCartUI();</code></pre>
+                <p><strong>Результат виконання:</strong></p>
+                <div class="demo">
+                    <div class="demo-bar">
+                        <span>Демо: TechStore (кошик і пагінація)</span>
+                        <button type="button" class="demo-reload">Перезавантажити демо</button>
+                        <a href="https://kpiwebb.github.io/--45_appWEB-Uniatitskyi-Anton-FIOT-2026/" target="_blank" rel="noopener noreferrer">Відкрити окремо ↗</a>
+                    </div>
+                    <iframe class="demo-frame" src="https://kpiwebb.github.io/--45_appWEB-Uniatitskyi-Anton-FIOT-2026/" title="TechStore (кошик і пагінація)" style="height:900px" loading="lazy"></iframe>
+                </div>
+                <figure>
+                    <img class="screenshot" src="img/lab7-cart.png" alt="Кошик і пагінація каталогу">
+                    <figcaption>Рис. 1. Кошик і пагінація каталогу</figcaption>
+                </figure>
+                <figure>
+                    <img class="screenshot" src="img/lab7-cart-storage.png" alt="Вміст localStorage (DevTools → Application)">
+                    <figcaption>Рис. 2. Вміст localStorage (DevTools → Application)</figcaption>
+                </figure>
+            </section>
+
+            <section id="gallery" data-nav="Галерея, basicLightbox">
+                <h3>Завдання 1.2. Галерея зображень з модальним вікном (basicLightbox)</h3>
+                <p>За макетом із Figma створено галерею зображень. У <code>index.html</code> є лише контейнер <code>&lt;ul class="gallery"&gt;&lt;/ul&gt;</code>, а розмітка елементів формується в JavaScript із масиву <code>images</code> (поля <code>preview</code>, <code>original</code>, <code>description</code>) методами <code>map()</code> та <code>join()</code> і вставляється через <code>insertAdjacentHTML()</code>. Прослуховування кліків виконано делегуванням на <code>ul.gallery</code>: стандартна поведінка посилань скасовується через <code>preventDefault()</code>, клік повз зображення ігнорується (<code>event.target.nodeName !== "IMG"</code>), посилання на велике зображення береться з <code>data-source</code>. Для модального вікна підключено бібліотеку <code>basicLightbox</code> через CDN jsDelivr (мініфіковані CSS та JS).</p>
+                <p>Файли (репозиторій <code>IO-45_lab7-gallery-Uniatitskyi-Anton-FIOT-2026</code>): <code>index.html</code>, <code>css/style.css</code>, <code>js/gallery.js</code>.</p>
+                <p><strong>Програмний код (index.html):</strong></p>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Галерея зображень&lt;/title&gt;
+    &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basiclightbox@5.0.4/dist/basicLightbox.min.css"&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header class="page-header"&gt;
+        &lt;h1 class="page-title"&gt;Галерея зображень&lt;/h1&gt;
+        &lt;nav class="page-nav"&gt;
+            &lt;a href="index.html" class="active"&gt;Галерея&lt;/a&gt;
+            &lt;a href="2-form.html"&gt;Форма зворотного зв'язку&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;main class="container"&gt;
+        &lt;ul class="gallery"&gt;&lt;/ul&gt;
+    &lt;/main&gt;
+
+    &lt;script src="https://cdn.jsdelivr.net/npm/basiclightbox@5.0.4/dist/basicLightbox.min.js"&gt;&lt;/script&gt;
+    &lt;script src="js/gallery.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <p><strong>Програмний код (js/gallery.js):</strong></p>
+                <pre><code>/* ---------- ЛР7. Завдання 1: галерея зображень + basicLightbox ---------- */
+
+const images = [
+  { preview: "https://picsum.photos/id/10/360/240", original: "https://picsum.photos/id/10/1280/854", description: "Ліс біля води" },
+  { preview: "https://picsum.photos/id/11/360/240", original: "https://picsum.photos/id/11/1280/854", description: "Пейзаж із озером" },
+  { preview: "https://picsum.photos/id/12/360/240", original: "https://picsum.photos/id/12/1280/854", description: "Узбережжя" },
+  { preview: "https://picsum.photos/id/13/360/240", original: "https://picsum.photos/id/13/1280/854", description: "Пляж і скелі" },
+  { preview: "https://picsum.photos/id/14/360/240", original: "https://picsum.photos/id/14/1280/854", description: "Морський берег" },
+  { preview: "https://picsum.photos/id/15/360/240", original: "https://picsum.photos/id/15/1280/854", description: "Водоспад" },
+  { preview: "https://picsum.photos/id/16/360/240", original: "https://picsum.photos/id/16/1280/854", description: "Гавань на світанку" },
+  { preview: "https://picsum.photos/id/17/360/240", original: "https://picsum.photos/id/17/1280/854", description: "Лісова стежка" },
+  { preview: "https://picsum.photos/id/18/360/240", original: "https://picsum.photos/id/18/1280/854", description: "Зелене поле" },
+];
+
+const gallery = document.querySelector(".gallery");
+
+function createMarkup(items) {
+  return items
+    .map(
+      ({ preview, original, description }) =&gt; `
+    &lt;li class="gallery-item"&gt;
+      &lt;a class="gallery-link" href="${original}"&gt;
+        &lt;img
+          class="gallery-image"
+          src="${preview}"
+          data-source="${original}"
+          alt="${description}"
+        /&gt;
+      &lt;/a&gt;
+    &lt;/li&gt;`
+    )
+    .join("");
+}
+
+gallery.insertAdjacentHTML("beforeend", createMarkup(images));
+
+// Делегування: один обробник на ul.gallery
+gallery.addEventListener("click", (event) =&gt; {
+  event.preventDefault(); // забороняємо перехід за посиланням / завантаження
+
+  if (event.target.nodeName !== "IMG") return; // клік між елементами ігноруємо
+
+  const source = event.target.dataset.source;
+  const description = event.target.alt;
+  console.log(source);
+
+  const instance = basicLightbox.create(`
+    &lt;div class="lightbox-box"&gt;
+      &lt;img src="${source}" alt="${description}" width="1112" height="640" /&gt;
+      &lt;p class="lightbox-caption"&gt;${description}&lt;/p&gt;
+    &lt;/div&gt;
+  `);
+
+  instance.show();
+});</code></pre>
+                <p><strong>Програмний код (css/style.css):</strong></p>
+                <pre><code>* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f5f7;
+  color: #2e2f42;
+}
+
+.container {
+  max-width: 1128px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* ---------- шапка ---------- */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  background: #2e2f42;
+  color: #fff;
+}
+.page-title { margin: 0; font-size: 22px; }
+.page-nav { display: flex; gap: 16px; }
+.page-nav a { color: #cfd0e0; text-decoration: none; padding: 4px 0; }
+.page-nav a:hover, .page-nav a.active { color: #fff; border-bottom: 2px solid #4e75ff; }
+
+/* ---------- галерея ---------- */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery-item {
+  width: calc((100% - 48px) / 3);
+  height: 200px;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+.gallery-item:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.gallery-link { display: block; width: 100%; height: 100%; }
+.gallery-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+
+@media (max-width: 767px) {
+  .gallery-item { width: calc((100% - 24px) / 2); }
+}
+@media (max-width: 479px) {
+  .gallery-item { width: 100%; }
+}
+
+/* ---------- підпис у модальному вікні ---------- */
+.lightbox-box { text-align: center; color: #fff; }
+.lightbox-box img { max-width: 90vw; max-height: 80vh; border-radius: 6px; }
+.lightbox-caption { margin: 12px 0 0; font-size: 16px; }
+
+/* ---------- форма ---------- */
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.feedback-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+.feedback-form input,
+.feedback-form textarea {
+  padding: 10px 12px;
+  border: 1px solid #b6b8c9;
+  border-radius: 4px;
+  font: inherit;
+  resize: vertical;
+}
+.feedback-form input:focus,
+.feedback-form textarea:focus { outline: 2px solid #4e75ff; border-color: #4e75ff; }
+.feedback-form button {
+  align-self: flex-start;
+  padding: 10px 28px;
+  border: none;
+  border-radius: 4px;
+  background: #4e75ff;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.feedback-form button:hover { background: #3a5fe0; }</code></pre>
+                <p><strong>Результат виконання:</strong></p>
+                <div class="demo">
+                    <div class="demo-bar">
+                        <span>Демо: Галерея</span>
+                        <button type="button" class="demo-reload">Перезавантажити демо</button>
+                        <a href="https://kpiwebb.github.io/IO-45_lab7-gallery-Uniatitskyi-Anton-FIOT-2026/index.html" target="_blank" rel="noopener noreferrer">Відкрити окремо ↗</a>
+                    </div>
+                    <iframe class="demo-frame" src="https://kpiwebb.github.io/IO-45_lab7-gallery-Uniatitskyi-Anton-FIOT-2026/index.html" title="Галерея" style="height:700px" loading="lazy"></iframe>
+                </div>
+                <figure>
+                    <img class="screenshot" src="img/lab7-gallery.png" alt="Галерея зображень">
+                    <figcaption>Рис. 3. Галерея зображень</figcaption>
+                </figure>
+                <figure>
+                    <img class="screenshot" src="img/lab7-lightbox.png" alt="Модальне вікно basicLightbox">
+                    <figcaption>Рис. 4. Модальне вікно basicLightbox</figcaption>
+                </figure>
+            </section>
+
+            <section id="form" data-nav="Форма зворотного зв'язку">
+                <h3>Завдання 2. Форма зворотного зв'язку та Web Storage API</h3>
+                <p>У файлах <code>2-form.html</code> і <code>2-form.js</code> створено форму з полями <code>email</code> та <code>message</code>. Глобальний об'єкт <code>formData</code> оновлюється за подією <code>input</code> (делегування на формі), а значення без пробілів по краях зберігаються в <code>localStorage</code> під ключем <code>"feedback-form-state"</code>. Під час завантаження сторінки дані зі сховища підставляються у поля та в <code>formData</code> (з урахуванням відсутності даних, щоб у полях не було <code>undefined</code>). Під час <code>submit</code> перевіряється заповненість обох полів: якщо хоча б одне порожнє, показується <code>alert("Fill please all fields")</code>, інакше в консоль виводиться копія <code>formData</code>, після чого очищаються сховище, <code>formData</code> і поля форми.</p>
+                <p>Файли (репозиторій <code>IO-45_lab7-gallery-Uniatitskyi-Anton-FIOT-2026</code>): <code>2-form.html</code>, <code>js/2-form.js</code>, <code>css/style.css</code>.</p>
+                <p><strong>Програмний код (2-form.html):</strong></p>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Форма зворотного зв'язку&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header class="page-header"&gt;
+        &lt;h1 class="page-title"&gt;Форма зворотного зв'язку&lt;/h1&gt;
+        &lt;nav class="page-nav"&gt;
+            &lt;a href="index.html"&gt;Галерея&lt;/a&gt;
+            &lt;a href="2-form.html" class="active"&gt;Форма зворотного зв'язку&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;main class="container"&gt;
+        &lt;form class="feedback-form" autocomplete="off"&gt;
+            &lt;label&gt;
+                Email
+                &lt;input type="email" name="email" autofocus /&gt;
+            &lt;/label&gt;
+            &lt;label&gt;
+                Message
+                &lt;textarea name="message" rows="8"&gt;&lt;/textarea&gt;
+            &lt;/label&gt;
+            &lt;button type="submit"&gt;Submit&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/main&gt;
+
+    &lt;script src="js/2-form.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <p><strong>Програмний код (js/2-form.js):</strong></p>
+                <pre><code>/* ---------- ЛР7. Завдання 2: форма зворотного зв'язку + localStorage ---------- */
+
+const STORAGE_KEY = "feedback-form-state";
+
+const form = document.querySelector(".feedback-form");
+const formData = { email: "", message: "" };
+
+function loadState() {
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  } catch {
+    saved = null;
+  }
+  if (!saved || typeof saved !== "object") return;
+
+  formData.email = saved.email ?? "";
+  formData.message = saved.message ?? "";
+  form.elements.email.value = formData.email;
+  form.elements.message.value = formData.message;
+}
+
+// Делегування: слухаємо input на формі, а не на кожному полі
+form.addEventListener("input", (event) =&gt; {
+  const { name, value } = event.target;
+  if (!(name in formData)) return;
+
+  formData[name] = value.trim();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+});
+
+form.addEventListener("submit", (event) =&gt; {
+  event.preventDefault();
+
+  if (!formData.email || !formData.message) {
+    alert("Fill please all fields");
+    return;
+  }
+
+  console.log({ ...formData }); // копія, бо нижче formData очищується
+
+  localStorage.removeItem(STORAGE_KEY);
+  formData.email = "";
+  formData.message = "";
+  form.reset();
+});
+
+loadState();</code></pre>
+                <p><strong>Результат виконання:</strong></p>
+                <div class="demo">
+                    <div class="demo-bar">
+                        <span>Демо: Форма зворотного зв'язку</span>
+                        <button type="button" class="demo-reload">Перезавантажити демо</button>
+                        <a href="https://kpiwebb.github.io/IO-45_lab7-gallery-Uniatitskyi-Anton-FIOT-2026/2-form.html" target="_blank" rel="noopener noreferrer">Відкрити окремо ↗</a>
+                    </div>
+                    <iframe class="demo-frame" src="https://kpiwebb.github.io/IO-45_lab7-gallery-Uniatitskyi-Anton-FIOT-2026/2-form.html" title="Форма зворотного зв'язку" style="height:520px" loading="lazy"></iframe>
+                </div>
+                <figure>
+                    <img class="screenshot" src="img/lab7-form.png" alt="Форма зворотного зв'язку">
+                    <figcaption>Рис. 5. Форма зворотного зв'язку</figcaption>
+                </figure>
+                <figure>
+                    <img class="screenshot" src="img/lab7-form-storage.png" alt="Дані форми в localStorage та вивід у Console після submit">
+                    <figcaption>Рис. 6. Дані форми в localStorage та вивід у Console після submit</figcaption>
+                </figure>
+            </section>
+
+            <section id="topic-end" data-nav="ВИСНОВКИ">
+                <h3>ВИСНОВКИ</h3>
+                <p>Під час виконання лабораторної роботи було набуто практичних навичок роботи з Web Storage API: збереження даних у <code>localStorage</code> за ключем, читання та запис складних структур через <code>JSON.stringify()</code> і <code>JSON.parse()</code>, видалення даних методом <code>removeItem()</code>. Урахування випадків, коли у сховищі немає даних або вони пошкоджені (<code>JSON.parse(null)</code>, <code>try...catch</code>), дозволило уникнути помилок і значень <code>undefined</code> у полях форми.</p>
+                <p>У власному застосунку реалізовано кошик, стан якого переживає оновлення сторінки, та пагінацію каталогу: масив товарів розбивається на сторінки методом <code>slice()</code>, кількість сторінок обчислюється через <code>Math.ceil()</code>, а кнопки перемикання формуються динамічно. Код застосунку розділено на ES-модулі з використанням <code>import</code> та <code>export</code>, що відокремлює дані, роботу зі сховищем і відображення та спрощує підтримку.</p>
+                <p>Закріплено прийом делегування подій: один слухач на контейнері (<code>ul.gallery</code>, <code>ul#product-list</code>, <code>nav#pagination</code>, <code>ul#cart-list</code>, форма) обробляє події всіх дочірніх елементів, зокрема створених динамічно, а метод <code>closest()</code>, <code>event.target</code> і <code>dataset</code> дозволяють визначити, який саме елемент було обрано. Для скасування переходу за посиланням у галереї використано <code>preventDefault()</code>.</p>
+                <p>Створено галерею зображень, розмітка якої формується динамічно з масиву об'єктів, та підключено бібліотеку basicLightbox через CDN jsDelivr для відображення збільшеного зображення в модальному вікні. Репозиторій було опубліковано на GitHub, а живі сторінки розміщено на GitHub Pages.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer id="report-footer"></footer>
+
+    <script>
+        document.querySelectorAll(".demo-reload").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const frame = btn.closest(".demo").querySelector("iframe");
+                frame.src = frame.src;
+            });
+        });
+    </script>
+</body>
+</html>
