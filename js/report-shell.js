@@ -9,11 +9,10 @@ document.addEventListener("DOMContentLoaded", () => {
         { id: "5", title: "Лабораторна<br>робота №5", href: "lab5.html" },
         { id: "6", title: "Лабораторна<br>робота №6", href: "lab6.html" },
         { id: "7", title: "Лабораторна<br>робота №7", href: "lab7.html" },
-        { id: "8", title: "Лабораторна<br>робота №8", href: "#", disabled: true },
-        { id: "9", title: "Лабораторна<br>робота №9", href: "#", disabled: true },
+        { id: "8", title: "Лабораторна<br>робота №8", href: "lab8-9.html", disabled: true },
+        { id: "9", title: "Лабораторна<br>робота №9", href: "lab8-9.html", disabled: true },
     ];
 
-    // 1. Шапка
     const headerEl = document.getElementById("report-header");
     if (headerEl) {
         headerEl.className = "report-header";
@@ -28,7 +27,6 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
     }
 
-    // 2. Горизонтальне меню лабораторних
     const navEl = document.getElementById("labs-nav");
     if (navEl) {
         navEl.className = "labs-nav";
@@ -46,7 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }).join("");
     }
 
-    // 3. Автоматичний сайдбар з назв section[id]
     const sidebarEl = document.getElementById("sidebar");
     const sections = document.querySelectorAll("main section[id]");
     if (sidebarEl && sections.length > 0) {
@@ -56,7 +53,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }).join("");
     }
 
-    // 4. Підвал
     const footerEl = document.getElementById("report-footer");
     if (footerEl) {
         footerEl.className = "report-footer";

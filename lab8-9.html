@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Звіт з лабораторних робіт №8–9</title>
+    <link rel="stylesheet" href="css/report.css">
+    <style>
+        .demo { border: 1px solid #ccc; border-radius: 6px; margin: 12px 0; overflow: hidden; }
+        .demo-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 8px 12px; background: #f3f3f3; font-size: 14px; }
+        .demo-bar a { margin-left: auto; }
+        .demo-frame { width: 100%; border: 0; display: block; background: #fff; }
+        .demo-hint { margin: 0; padding: 6px 12px; font-size: 13px; color: #666; background: #fafafa; }
+    </style>
+    <script src="js/report-shell.js" defer></script>
+</head>
+<body data-lab="8">
+
+    <header id="report-header"></header>
+    <nav id="labs-nav" aria-label="Навігація по лабораторних роботах"></nav>
+
+    <div class="report-layout">
+        <aside id="sidebar" class="sidebar" aria-label="Зміст звіту"></aside>
+
+        <main class="main-content">
+            <h2 style="text-align:center;">Звіт з лабораторних робіт №8–9</h2>
+
+<section id="topic1" data-nav="Тема, мета. Місце розташування сайту, звіту"><h3>Тема, мета. Місце розташування сайту, звіту</h3><p><strong>Тема:</strong> Розроблення вебзастосунків з використанням React.</p><p><strong>Мета:</strong> набути практичних навичок створення компонентів, керування станом, обробки подій, роботи з формами та хуками React.</p><p><strong>Постановка задачі:</strong> опрацювати вибрані матеріали курсу React, виконати практичні вправи та розробити індивідуальний заліковий проєкт.</p><p><strong>Репозиторії та живі сторінки:</strong></p><ul><li><a href="https://github.com/KpiWebb/react-university-labs" target="_blank" rel="noopener noreferrer">Лабораторні роботи №8–9</a></li><li><a href="https://github.com/KpiWebb/IO-45_Project2-Uniatitskyi-Anton-FIOT-2026" target="_blank" rel="noopener noreferrer">Вихідний код TaskFlow</a></li><li><a href="https://kpiwebb.github.io/IO-45_Project2-Uniatitskyi-Anton-FIOT-2026/" target="_blank" rel="noopener noreferrer">Демонстраційна версія TaskFlow</a></li><li><a href="https://github.com/KpiWebb/--45_appRECORD-Uniatitskyi-Anton-FIOT-2026" target="_blank" rel="noopener noreferrer">Репозиторій звітного документа</a></li><li><a href="https://kpiwebb.github.io/--45_appRECORD-Uniatitskyi-Anton-FIOT-2026/lab8-9.html" target="_blank" rel="noopener noreferrer">Даний звіт (після публікації)</a></li></ul></section>
+
+<section id="course" data-nav="Опрацьовані матеріали курсу Udemy"><h3>Опрацьовані матеріали курсу Udemy</h3><p><a href="https://ua.udemy.com/course/react-the-complete-guide-incl-redux/" target="_blank" rel="noopener noreferrer">React — The Complete Guide (incl. Next.js, Redux)</a></p><p>Опрацьовано вибрані теми React: JSX, компоненти, props, стан, події, списки, форми, refs та портали. Повне проходження курсу, Next.js та Redux не заявляється.</p></section>
+
+<section id="exercises" data-nav="Виконані практичні завдання (19)"><h3>Виконані практичні завдання (19)</h3><p>Вихідний код вправ: <a href="https://github.com/KpiWebb/react-university-labs/tree/main/exercises" target="_blank" rel="noopener noreferrer">exercises/</a></p><table class="variant"><thead><tr><th>№</th><th>Назва</th><th>Тема</th><th>Результат</th></tr></thead><tbody><tr><td>03</td><td>Building & Using a Component</td><td>Створення компонентів</td><td>Тести пройдено</td></tr><tr><td>04</td><td>Outputting Dynamic Content</td><td>Динамічний вміст</td><td>Тести пройдено</td></tr><tr><td>05</td><td>Working with Props</td><td>Властивості</td><td>Тести пройдено</td></tr><tr><td>06</td><td>Component Composition</td><td>Композиція</td><td>Тести пройдено</td></tr><tr><td>07</td><td>Reacting to Events</td><td>Події</td><td>Тести пройдено</td></tr><tr><td>08</td><td>Configuring Event Handlers</td><td>Параметри обробників</td><td>Тести пройдено</td></tr><tr><td>09</td><td>Working with State</td><td>Стан</td><td>Тести пройдено</td></tr><tr><td>10</td><td>Conditional Content</td><td>Умовний рендеринг</td><td>Тести пройдено</td></tr><tr><td>11</td><td>Dynamic Styling</td><td>Динамічні стилі</td><td>Тести пройдено</td></tr><tr><td>12</td><td>Dynamic List Content</td><td>Списки та ключі</td><td>Тести пройдено</td></tr><tr><td>13</td><td>Using Fragments</td><td>Фрагменти</td><td>Тести пройдено</td></tr><tr><td>14</td><td>Forwarding Props</td><td>Передавання props</td><td>Тести пройдено</td></tr><tr><td>15</td><td>Creating Flexible Components</td><td>Гнучкі компоненти</td><td>Тести пройдено</td></tr><tr><td>16</td><td>Two-Way-Binding</td><td>Керовані поля</td><td>Тести пройдено</td></tr><tr><td>21</td><td>Accessing DOM Elements with Refs</td><td>Доступ до DOM</td><td>Тести пройдено</td></tr><tr><td>22</td><td>Managing Other Values with Refs</td><td>Збереження значень</td><td>Тести пройдено</td></tr><tr><td>23</td><td>Forwarding Refs</td><td>Передавання refs</td><td>Тести пройдено</td></tr><tr><td>24</td><td>Exposing Component APIs</td><td>useImperativeHandle</td><td>Тести пройдено</td></tr><tr><td>25</td><td>Working with Portals</td><td>Портали</td><td>Тести пройдено</td></tr></tbody></table><p>Усі 19 вправ пройшли перевірку на платформі Udemy.</p></section>
+
+<section id="tic-tac-toe" data-nav="Практичний проєкт: Tic-tac-toe"><h3>Практичний проєкт: Tic-tac-toe</h3><p>Гра для двох гравців: поле 3 × 3, редагування імен, історія ходів, визначення переможця або нічиєї та перезапуск. Стан ходів зберігається в App; поле та активний гравець обчислюються на його основі.</p><p><a href="https://github.com/KpiWebb/react-university-labs/tree/main/course-projects/01-tic-tac-toe" target="_blank" rel="noopener noreferrer">Вихідний код</a></p><p><strong>Ілюстративний фрагмент програмного коду:</strong></p><pre><code>const [turns, setTurns] = useState([]);
+const board = getGameBoard(turns);
+const activePlayer = getActivePlayer(turns);
+const winner = getWinner(board);</code></pre><figure><img class="screenshot" src="https://raw.githubusercontent.com/KpiWebb/react-university-labs/main/report/screenshots/tic-tac-toe.png" alt="Ігрове поле" loading="lazy"><figcaption>Рис. 1. Ігрове поле</figcaption></figure><figure><img class="screenshot" src="https://raw.githubusercontent.com/KpiWebb/react-university-labs/main/report/screenshots/tic-tac-toe-winner.png" alt="Результат гри" loading="lazy"><figcaption>Рис. 2. Результат гри</figcaption></figure></section>
+
+<section id="investment" data-nav="Практичний проєкт: Investment Calculator"><h3>Практичний проєкт: Investment Calculator</h3><p>Керована форма приймає початкову суму, щорічний внесок, очікувану дохідність і тривалість. Результати обчислюються для кожного року; внески додаються наприкінці року. Податки, комісії та інфляція не враховуються.</p><p><a href="https://github.com/KpiWebb/react-university-labs/tree/main/course-projects/02-investment-calculator" target="_blank" rel="noopener noreferrer">Вихідний код</a></p><p><strong>Ілюстративний фрагмент програмного коду:</strong></p><pre><code>const interest = investmentValue * (expectedReturn / 100);
+investmentValue += interest + annualInvestment;</code></pre><figure><img class="screenshot" src="https://raw.githubusercontent.com/KpiWebb/react-university-labs/main/report/screenshots/investment-calculator.png" alt="Таблиця результатів" loading="lazy"><figcaption>Рис. 3. Таблиця результатів</figcaption></figure><figure><img class="screenshot" src="https://raw.githubusercontent.com/KpiWebb/react-university-labs/main/report/screenshots/investment-validation.png" alt="Валідація введених даних" loading="lazy"><figcaption>Рис. 4. Валідація введених даних</figcaption></figure></section>
+
+<section id="timer" data-nav="Практичний проєкт: Timer Challenge"><h3>Практичний проєкт: Timer Challenge</h3><p>Гра містить чотири рівні: 1, 5, 10 та 15 секунд. Для збереження ідентифікатора таймера та часу початку використано useRef, для очищення таймера — useEffect. Результат відображається в модальному вікні через портал та імперативний API компонента.</p><p><a href="https://github.com/KpiWebb/react-university-labs/tree/main/course-projects/03-timer-challenge" target="_blank" rel="noopener noreferrer">Вихідний код</a></p><figure><img class="screenshot" src="https://raw.githubusercontent.com/KpiWebb/react-university-labs/main/report/screenshots/timer-challenge.png" alt="Рівні складності" loading="lazy"><figcaption>Рис. 5. Рівні складності</figcaption></figure><figure><img class="screenshot" src="https://raw.githubusercontent.com/KpiWebb/react-university-labs/main/report/screenshots/timer-result.png" alt="Модальне вікно результату" loading="lazy"><figcaption>Рис. 6. Модальне вікно результату</figcaption></figure></section>
+
+<section id="taskflow" data-nav="Індивідуальний заліковий проєкт TaskFlow"><h3>Індивідуальний заліковий проєкт TaskFlow</h3><p>TaskFlow — односторінковий вебзастосунок для керування особистими завданнями.</p><ul><li>Створення, редагування, видалення та позначення виконаних завдань.</li><li>Категорії, пріоритети, терміни виконання, пошук, фільтрація та сортування.</li><li>Статистика, локальне збереження, двомовний адаптивний інтерфейс.</li></ul><p><a href="https://github.com/KpiWebb/IO-45_Project2-Uniatitskyi-Anton-FIOT-2026" target="_blank" rel="noopener noreferrer">Репозиторій</a> · <a href="https://kpiwebb.github.io/IO-45_Project2-Uniatitskyi-Anton-FIOT-2026/" target="_blank" rel="noopener noreferrer">Демонстраційна версія</a></p><figure><img class="screenshot" src="https://raw.githubusercontent.com/KpiWebb/react-university-labs/main/report/screenshots/taskflow-desktop.png" alt="Головна сторінка TaskFlow" loading="lazy"><figcaption>Рис. 7. Головна сторінка TaskFlow</figcaption></figure></section>
+
+<section id="architecture" data-nav="Архітектура та структура TaskFlow"><h3>Архітектура та структура TaskFlow</h3><p>Використано React, Vite, Tailwind CSS, Lucide React та i18next. Компоненти інтерфейсу відокремлено від функціональних модулів, конфігурацій та допоміжних функцій.</p><pre><code>src/
+├── components/
+│   ├── layout/
+│   └── ui/
+├── data/
+├── features/tasks/
+├── hooks/
+├── locales/
+├── utils/
+├── App.jsx
+├── i18n.js
+├── index.css
+└── main.jsx</code></pre></section>
+
+<section id="crud" data-nav="Реалізація основного функціоналу"><h3>Реалізація основного функціоналу</h3><p>Стан завдань зосереджено в App. Компонент TaskForm використовує керовані поля та перевіряє непорожню назву. TaskList і TaskItem відображають завдання, а filterTasks формує видимий список. Видалення потребує підтвердження.</p><p><strong>Ілюстративний фрагмент програмного коду:</strong></p><pre><code>function handleDeleteTask(taskId) {
+    setTasks(previousTasks =&gt; previousTasks.filter(task =&gt; task.id !== taskId));
+    setDeletingTask(null);
+}</code></pre><figure><img class="screenshot" src="https://raw.githubusercontent.com/KpiWebb/react-university-labs/main/report/screenshots/taskflow-form.png" alt="Форма створення завдання" loading="lazy"><figcaption>Рис. 8. Форма створення завдання</figcaption></figure></section>
+
+<section id="storage" data-nav="Збереження даних у LocalStorage"><h3>Збереження даних у LocalStorage</h3><p>Власний хук useLocalStorage завантажує JSON, перевіряє структуру даних та записує оновлений стан через useEffect. Дані зберігаються в межах поточного браузера й origin; серверна синхронізація відсутня.</p><p><strong>Ілюстративний фрагмент програмного коду:</strong></p><pre><code>const [tasks, setTasks] = useLocalStorage(
+    &#x27;taskflow-tasks&#x27;, initialTasks, isValidTaskList
+);</code></pre></section>
+
+<section id="localization" data-nav="Локалізація застосунку"><h3>Локалізація застосунку</h3><p>Переклади зберігаються у locales/uk.json та locales/en.json. Хук useTranslation забезпечує доступ до текстів інтерфейсу. Вибрана мова зберігається в LocalStorage.</p><figure><img class="screenshot" src="https://raw.githubusercontent.com/KpiWebb/react-university-labs/main/report/screenshots/taskflow-en.png" alt="Англійська локалізація" loading="lazy"><figcaption>Рис. 9. Англійська локалізація</figcaption></figure></section>
+
+<section id="responsive" data-nav="Адаптивний дизайн"><h3>Адаптивний дизайн</h3><p>Адаптивні класи Tailwind CSS змінюють розташування елементів залежно від ширини екрана. На вузьких екранах бічне меню відкривається через dialog, а кнопки форм розташовуються вертикально.</p><figure><img class="screenshot" src="https://raw.githubusercontent.com/KpiWebb/react-university-labs/main/report/screenshots/taskflow-mobile.png" alt="Мобільний інтерфейс" loading="lazy"><figcaption>Рис. 10. Мобільний інтерфейс</figcaption></figure></section>
+
+<section id="deployment" data-nav="CI/CD та GitHub Pages"><h3>CI/CD та GitHub Pages</h3><p>GitHub Actions автоматизує встановлення залежностей, перевірку ESLint, збірку Vite та публікацію dist. Для коректних шляхів ресурсів налаштовано base у vite.config.js.</p><p><strong>Ілюстративний фрагмент програмного коду:</strong></p><pre><code>base: &#x27;/IO-45_Project2-Uniatitskyi-Anton-FIOT-2026/&#x27;</code></pre><p><a href="https://github.com/KpiWebb/IO-45_Project2-Uniatitskyi-Anton-FIOT-2026/blob/main/.github/workflows/deploy.yml" target="_blank" rel="noopener noreferrer">Конфігурація workflow</a></p><figure><img class="screenshot" src="https://raw.githubusercontent.com/KpiWebb/react-university-labs/main/report/screenshots/taskflow-deploy.png" alt="Результат автоматизованого розгортання" loading="lazy"><figcaption>Рис. 11. Результат автоматизованого розгортання</figcaption></figure></section>
+
+<section id="demo" data-nav="Інтерактивна демонстрація TaskFlow"><h3>Інтерактивна демонстрація TaskFlow</h3><p><a href="https://kpiwebb.github.io/IO-45_Project2-Uniatitskyi-Anton-FIOT-2026/" target="_blank" rel="noopener noreferrer">Відкрити застосунок окремо ↗</a></p><div class="demo"><div class="demo-bar"><span>Демо: TaskFlow</span><button type="button" class="demo-reload">Перезавантажити демо</button></div><iframe class="demo-frame" src="https://kpiwebb.github.io/IO-45_Project2-Uniatitskyi-Anton-FIOT-2026/" title="Демонстрація TaskFlow" loading="lazy" style="height:720px"></iframe><p class="demo-hint">Якщо браузер обмежує роботу сховища у фреймі, відкрийте застосунок окремо.</p></div></section>
+
+<section id="testing" data-nav="Результати тестування"><h3>Результати тестування</h3><p>Усі 19 вправ пройшли тести Udemy. Для TaskFlow виконано ручну перевірку CRUD, валідації, пошуку, фільтрації, сортування, локалізації, збереження даних, статистики та адаптивності. Публікація через GitHub Actions завершилася успішно. Автоматизовані модульні тести TaskFlow не заявляються.</p></section>
+
+<section id="topic-end" data-nav="ВИСНОВКИ"><h3>ВИСНОВКИ</h3><p>Під час виконання лабораторних робіт №8–9 закріплено навички розроблення функціональних компонентів React, передавання props, керування станом, обробки подій, роботи з формами, списками, refs та порталами.</p><p>Розроблено три практичні застосунки та індивідуальний проєкт TaskFlow. Реалізовано локальне збереження даних, локалізацію, адаптивний інтерфейс і автоматизоване розгортання. Вихідний код розміщено на GitHub, а TaskFlow опубліковано на GitHub Pages.</p></section>
+        </main>
+    </div>
+
+    <footer id="report-footer"></footer>
+
+    <script>
+        document.querySelectorAll(".demo-reload").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const frame = btn.closest(".demo").querySelector("iframe");
+                frame.src = frame.src;
+            });
+        });
+    </script>
+</body>
+</html>
