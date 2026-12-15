@@ -9,8 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
         { id: "5", title: "Лабораторна<br>робота №5", href: "lab5.html" },
         { id: "6", title: "Лабораторна<br>робота №6", href: "lab6.html" },
         { id: "7", title: "Лабораторна<br>робота №7", href: "lab7.html" },
-        { id: "8", title: "Лабораторна<br>робота №8", href: "lab8-9.html", disabled: true },
-        { id: "9", title: "Лабораторна<br>робота №9", href: "lab8-9.html", disabled: true },
+        { id: "8", title: "Лабораторна<br>робота №8", href: "lab8-9.html"},
+        { id: "9", title: "Лабораторна<br>робота №9", href: "lab8-9.html"},
     ];
 
     const headerEl = document.getElementById("report-header");
