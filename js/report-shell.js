@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
         { id: "7", title: "Лабораторна<br>робота №7", href: "lab7.html" },
         { id: "8", title: "Лабораторна<br>робота №8", href: "lab8-9.html"},
         { id: "9", title: "Лабораторна<br>робота №9", href: "lab8-9.html"},
+        { id: "10", title: "Командний проект", href: "team-project.html" },
     ];
 
     const headerEl = document.getElementById("report-header");
